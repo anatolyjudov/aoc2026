@@ -1,12 +1,11 @@
 <?php
 
-$program = trim(file_get_contents('input.txt'));
 $pattern = 'roygbv';
-
-foreach(count_chars($program, 1) as $byte => $c) $counts[chr($byte)] = $c;
-
 $dist = 0;
 $pos = 'r';
+
+foreach(count_chars(trim(file_get_contents('input.txt')), 1) as $byte => $c)
+    $counts[chr($byte)] = $c;
 
 while($pos !== false) {
     $dist += $counts[$pos] * strlen($pattern);
@@ -22,4 +21,4 @@ while($pos !== false) {
     }
 }
 
-echo $dist . PHP_EOL;
+echo 'Star 2: ' . $dist . PHP_EOL;

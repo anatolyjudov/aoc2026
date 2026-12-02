@@ -1,11 +1,10 @@
 <?php
 
-$program = trim(file_get_contents('input.txt'));
 $pattern = 'roygbv';
 $pos = $dist = 0;
 
-for($i = 0; $i < strlen($program); $i++) {
-    $new = strpos($pattern, $program[$i]);
+foreach(str_split(trim(file_get_contents('input.txt'))) as $c) {
+    $new = strpos($pattern, $c);
     if ($new > $pos) {
         $dist += $new - $pos;
     } else {
@@ -14,4 +13,4 @@ for($i = 0; $i < strlen($program); $i++) {
     $pos = $new;
 }
 
-echo $dist . PHP_EOL;
+echo 'Star 1: ' . $dist . PHP_EOL;
