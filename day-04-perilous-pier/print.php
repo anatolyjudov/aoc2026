@@ -12,19 +12,14 @@ function min_instructions(string $code): int
     for($try_length = 1; $try_length <= strlen($code); $try_length++) {
         for($c = 0; $c < $try_length; $c++) {
             $set = [];
-            for($i = $c; $i < strlen($code); $i = $i + $try_length) if ($code[$i] !== '?') $set[] = $code[$i];
-            if (!all_equal($set)) continue 2;
+            for($i = $c; $i < strlen($code); $i = $i + $try_length)
+                if ($code[$i] !== '?') $set[] = $code[$i];
+
+            for($i = 1; $i < count($set); $i++)
+                if ($set[$i] !== $set[0]) continue 3;
         }
         break;
     }
 
     return $try_length;
-}
-
-function all_equal(array $colors): bool
-{
-    for($i = 1; $i < count($colors); $i++)
-        if (($colors[$i] !== '?') && ($colors[$i] !== $colors[0])) return false;
-
-    return true;
 }
